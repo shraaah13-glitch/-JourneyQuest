@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JQ Assistant | JourneyQuest</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='assistant.css') }}">
+    <script src="{{ url_for('static', path='assistant.js') }}" defer></script>
+    
+</head>
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <a href="/dashboard" class="brand">
+                <span class="brand-icon">JQ</span>
+                <span>JourneyQuest</span>
+            </a>
+
+            <button type="button" id="new-chat" class="new-chat">
+                <span>＋</span> New conversation
+            </button>
+
+            <div class="sidebar-label">YOUR SPACE</div>
+
+            <a href="/dashboard" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="/roadmap" class="nav-link">
+                <span>⌁</span> Career Roadmap
+            </a>
+            <a href="/college" class="nav-link">
+                <span>⌖</span> College Finder
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>JQ Assistant</strong>
+                        <small>Student guidance</small>
+                    </div>
+                </div>
+                <p>Explore your possibilities.<br>Build your future.</p>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <header class="topbar">
+                <button
+                    type="button"
+                    id="menu-toggle"
+                    class="icon-button mobile-menu"
+                    aria-label="Toggle navigation"
+                >☰</button>
+
+                <div class="topbar-title">
+                    <span class="mobile-brand">JQ</span>
+                    <div>
+                        <strong>JQ Assistant</strong>
+                        <small><span class="status-dot"></span> AI Student Guide</small>
+                    </div>
+                </div>
+
+                <button type="button" id="clear-chat" class="clear-button">
+                    Clear chat
+                </button>
+            </header>
+
+            <section class="chat-content" id="chat-content">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-symbol">JQ</div>
+                    <p class="eyebrow">YOUR JOURNEY, YOUR FUTURE</p>
+                    <h1>What would you like<br>to <span>explore today?</span></h1>
+                    <p class="welcome-text">
+                        Ask me about courses, careers, streams, or your next step.
+                        We'll figure it out together.
+                    </p>
+
+                    <div class="suggestion-grid">
+                        <button type="button" class="suggestion" data-prompt="I am confused about which stream to choose after Class 10. Help me explore my options.">
+                            <span class="suggestion-icon">✳</span>
+                            <span>
+                                <strong>Choose my stream</strong>
+                                <small>Explore options after Class 10</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button type="button" class="suggestion" data-prompt="I am interested in AI and Data Science. What courses and career paths should I explore?">
+                            <span class="suggestion-icon">⌘</span>
+                            <span>
+                                <strong>Explore careers</strong>
+                                <small>Discover courses and pathways</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button type="button" class="suggestion" data-prompt="Explain the difference between BCA, B.Sc. Computer Science, and B.Sc. Data Science.">
+                            <span class="suggestion-icon">◇</span>
+                            <span>
+                                <strong>Compare courses</strong>
+                                <small>Understand degree options</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button type="button" class="suggestion" data-prompt="I don't know what career is right for me. Ask me a few questions to help me explore my interests.">
+                            <span class="suggestion-icon">◎</span>
+                            <span>
+                                <strong>Find my direction</strong>
+                                <small>Start with your interests</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="messages" class="messages" aria-live="polite"></div>
+            </section>
+
+            <footer class="composer-area">
+                <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
+
+                <form id="chat-form" class="composer">
+                    <textarea
+                        id="message-input"
+                        rows="1"
+                        maxlength="4000"
+                        placeholder="Message JQ Assistant..."
+                        aria-label="Your message"
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="send-button" class="send-button" aria-label="Send message">
+                        ↑
+                    </button>
+                </form>
+
+                <p class="disclaimer">
+                    JQ Assistant can make mistakes. Verify important course and admission details.
+                </p>
+            </footer>
+        </main>
+    </div>
+    <script src="{{ url_for('static', path='activity-tracker.js') }}" defer></script>
+</body>
+</html>

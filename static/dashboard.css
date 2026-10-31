@@ -1,0 +1,2758 @@
+/* =====================================================
+   JOURNEYQUEST DASHBOARD
+   WHITE GLASS / DARK SPACE THEME
+===================================================== */
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+
+    /* MAIN BACKGROUND */
+
+    --bg: #030811;
+
+
+    /* GLASS */
+
+    --glass: rgba(255, 255, 255, 0.055);
+
+    --glass-light: rgba(255, 255, 255, 0.085);
+
+
+    /* WHITE BORDERS */
+
+    --border: rgba(255, 255, 255, 0.42);
+
+    --border-soft: rgba(255, 255, 255, 0.18);
+
+    --border-bright: rgba(255, 255, 255, 0.75);
+
+
+    /* TEXT */
+
+    --text: #ffffff;
+
+    --text-soft: #e6e9ed;
+
+    --muted: #9ba3ad;
+
+    --dim: #68717c;
+
+
+    /* SMALL ACCENTS */
+
+    --cyan: #67d9ff;
+
+    --purple: #a88cff;
+
+}
+
+
+body {
+
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   BACKGROUND
+   KEEPING THE DARK SPACE TEXTURE
+===================================================== */
+
+.space-bg {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 75% 15%,
+            rgba(255,255,255,0.035),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(255,255,255,0.025),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,255,255,0.015),
+            transparent 40%
+        ),
+
+        #030811;
+
+}
+
+
+/* =====================================================
+   BACKGROUND GLOW
+===================================================== */
+
+.glow {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.18;
+
+}
+
+
+.glow-one {
+
+    width: 420px;
+
+    height: 420px;
+
+    right: -170px;
+
+    top: 80px;
+
+    background: rgba(255,255,255,0.15);
+
+}
+
+
+.glow-two {
+
+    width: 320px;
+
+    height: 320px;
+
+    left: -150px;
+
+    bottom: 40px;
+
+    background: rgba(255,255,255,0.09);
+
+}
+
+
+/* =====================================================
+   STARS / TEXTURE
+===================================================== */
+
+.stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        radial-gradient(
+            1px 1px at 10% 20%,
+            rgba(255,255,255,.55),
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 25% 70%,
+            rgba(255,255,255,.35),
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 40% 30%,
+            rgba(255,255,255,.45),
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 55% 80%,
+            rgba(255,255,255,.4),
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 70% 25%,
+            rgba(255,255,255,.5),
+            transparent
+        ),
+
+        radial-gradient(
+            1px 1px at 85% 60%,
+            rgba(255,255,255,.45),
+            transparent
+        );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 264px;
+
+    padding: 30px 15px;
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border-right:
+        1px solid rgba(255,255,255,0.22);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    z-index: 20;
+
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 12px;
+
+    margin-bottom: 50px;
+
+}
+
+
+.brand-logo {
+
+    width: 54px;
+
+    height: 54px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    font-size: 17px;
+
+    color: white;
+
+    border:
+        2px solid rgba(255,255,255,0.85);
+
+    background:
+        rgba(255,255,255,0.04);
+
+    box-shadow:
+
+        0 0 16px
+        rgba(255,255,255,0.16),
+
+        inset 0 0 15px
+        rgba(255,255,255,0.04);
+
+}
+
+
+.brand h2 {
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+}
+
+
+.brand p {
+
+    color: #737d88;
+
+    font-size: 9px;
+
+    margin-top: 5px;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navigation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px;
+
+    color: #929ba5;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    transition: .25s ease;
+
+}
+
+
+.nav-icon {
+
+    width: 23px;
+
+    text-align: center;
+
+    font-size: 18px;
+
+}
+
+
+.nav-link:hover {
+
+    color: white;
+
+    background:
+        rgba(255,255,255,0.055);
+
+}
+
+
+.nav-link.active {
+
+    color: white;
+
+    background:
+        rgba(255,255,255,0.075);
+
+    border:
+        1px solid rgba(255,255,255,0.42);
+
+    box-shadow:
+
+        0 0 22px
+        rgba(255,255,255,0.045);
+
+}
+
+
+.sidebar-bottom {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 15px;
+
+    right: 15px;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    margin-left: 264px;
+
+    padding: 30px 40px 50px;
+
+    max-width: 1700px;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.top-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 28px;
+
+}
+
+
+.eyebrow {
+
+    color: #d8dde2;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.welcome h1 {
+
+    font-size: 30px;
+
+    font-weight: 500;
+
+}
+
+
+.welcome h1 span {
+
+    color: white;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,.2);
+
+}
+
+
+.welcome-text {
+
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+.notification {
+
+    position: relative;
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid rgba(255,255,255,0.35);
+
+    background:
+        rgba(255,255,255,0.045);
+
+    color: white;
+
+    font-size: 18px;
+
+    transition: .25s;
+
+}
+
+
+.notification:hover {
+
+    border-color:
+        rgba(255,255,255,0.75);
+
+    background:
+        rgba(255,255,255,0.08);
+
+}
+
+
+.notification span {
+
+    position: absolute;
+
+    width: 6px;
+
+    height: 6px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    top: 9px;
+
+    right: 9px;
+
+    box-shadow:
+        0 0 8px white;
+
+}
+
+
+/* =====================================================
+   HEADER PROFILE
+===================================================== */
+
+.header-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 7px 12px;
+
+    min-width: 205px;
+
+    border:
+        1px solid rgba(255,255,255,0.3);
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    backdrop-filter:
+        blur(12px);
+
+}
+
+
+.mini-avatar {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid rgba(255,255,255,0.55);
+
+}
+
+
+.header-profile strong {
+
+    display: block;
+
+    font-size: 12px;
+
+}
+
+
+.header-profile small {
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+}
+
+
+.header-profile b {
+
+    margin-left: auto;
+
+    color: #929aa3;
+
+}
+
+
+/* =====================================================
+   GLASS CARDS
+===================================================== */
+
+.glass-card {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.075),
+            rgba(255,255,255,0.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.38);
+
+    border-radius: 16px;
+
+    box-shadow:
+
+        inset 0 1px 0
+        rgba(255,255,255,0.10),
+
+        0 15px 45px
+        rgba(0,0,0,0.30);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    overflow: hidden;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+
+}
+
+
+.glass-card:hover {
+
+    border-color:
+        rgba(255,255,255,0.62);
+
+    box-shadow:
+
+        inset 0 1px 0
+        rgba(255,255,255,0.13),
+
+        0 15px 45px
+        rgba(0,0,0,0.35),
+
+        0 0 20px
+        rgba(255,255,255,0.035);
+
+}
+
+
+/* =====================================================
+   TOP GRID
+===================================================== */
+
+.top-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        240px
+        minmax(450px, 1fr)
+        295px;
+
+    gap: 16px;
+
+}
+
+
+/* =====================================================
+   PROFILE CARD
+===================================================== */
+
+.profile-card {
+
+    min-height: 275px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    position: relative;
+
+}
+
+
+.edit-profile {
+
+    position: absolute;
+
+    top: 13px;
+
+    right: 13px;
+
+    width: 26px;
+
+    height: 26px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid rgba(255,255,255,0.3);
+
+    color: #aab2ba;
+
+}
+
+
+.profile-avatar {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 3px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.avatar-ring {
+
+    width: 92px;
+
+    height: 92px;
+
+    border-radius: 50%;
+
+    padding: 3px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #bfc5cb,
+            #ffffff
+        );
+
+    box-shadow:
+
+        0 0 22px
+        rgba(255,255,255,.20);
+
+}
+
+
+.avatar-image {
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 43px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #26302a,
+            #111713
+        );
+
+}
+
+
+.profile-card h2 {
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+.student-id {
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+
+.education {
+
+    margin-top: 11px;
+
+    color: #c1c7cd;
+
+    font-size: 10px;
+
+}
+
+
+.education span {
+
+    color: white;
+
+}
+
+
+.education b {
+
+    color: #68717b;
+
+    margin: 0 5px;
+
+}
+
+
+/* =====================================================
+   PROGRESS CIRCLE
+===================================================== */
+
+.progress-circle {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: 18px auto 5px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        conic-gradient(
+            #ffffff 0 65%,
+            #252b31 65% 100%
+        );
+
+    box-shadow:
+
+        0 0 20px
+        rgba(255,255,255,.13);
+
+}
+
+
+.progress-inner {
+
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #07101a;
+
+}
+
+
+.progress-inner strong {
+
+    font-size: 15px;
+
+}
+
+
+.progress-title {
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   JOURNEY CARD
+===================================================== */
+
+.journey-card {
+
+    padding: 20px;
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+}
+
+
+.card-label {
+
+    color: #d9dee3;
+
+    letter-spacing: 2px;
+
+    font-size: 8px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.card-header h2,
+.breakdown-card h2 {
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+}
+
+
+.card-subtitle {
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    margin-top: 5px;
+
+}
+
+
+.outline-btn {
+
+    padding: 8px 12px;
+
+    border-radius: 9px;
+
+    color: #d8dde2;
+
+    border:
+        1px solid rgba(255,255,255,.38);
+
+    background:
+        rgba(255,255,255,.04);
+
+    font-size: 9px;
+
+    transition: .25s;
+
+}
+
+
+.outline-btn:hover {
+
+    border-color: white;
+
+    background:
+        rgba(255,255,255,.08);
+
+}
+
+
+/* =====================================================
+   JOURNEY PATH
+===================================================== */
+
+.journey-wrapper {
+
+    position: relative;
+
+    height: 160px;
+
+    margin-top: 15px;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+}
+
+
+.journey-line {
+
+    position: absolute;
+
+    left: 10%;
+
+    right: 10%;
+
+    top: 57px;
+
+    height: 1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.85),
+            rgba(255,255,255,.55),
+            rgba(255,255,255,.20)
+        );
+
+    box-shadow:
+
+        0 0 9px
+        rgba(255,255,255,.20);
+
+}
+
+
+.journey-step {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100px;
+
+    text-align: center;
+
+}
+
+
+.journey-node {
+
+    width: 52px;
+
+    height: 52px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #b8bec5;
+
+    font-size: 20px;
+
+    border:
+        1px solid rgba(255,255,255,.45);
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,.025)
+        );
+
+    box-shadow:
+
+        0 0 13px
+        rgba(255,255,255,.07);
+
+}
+
+
+.journey-step.completed .journey-node {
+
+    border-color:
+        rgba(255,255,255,.8);
+
+    color: white;
+
+    box-shadow:
+
+        0 0 15px
+        rgba(255,255,255,.16);
+
+}
+
+
+.journey-step.current .journey-node {
+
+    width: 65px;
+
+    height: 65px;
+
+    border:
+        2px solid white;
+
+    color: white;
+
+    box-shadow:
+
+        0 0 20px
+        rgba(255,255,255,.28),
+
+        inset 0 0 15px
+        rgba(255,255,255,.07);
+
+}
+
+
+.journey-step strong {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+}
+
+
+.journey-step small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+}
+
+
+.check {
+
+    position: absolute;
+
+    top: 0;
+
+    right: 23px;
+
+    width: 15px;
+
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #050a10;
+
+    font-size: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,.5);
+
+}
+
+
+/* =====================================================
+   CALENDAR
+===================================================== */
+
+.calendar-card {
+
+    padding: 18px;
+
+}
+
+
+.calendar-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding-bottom: 15px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.15);
+
+}
+
+
+.calendar-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid rgba(255,255,255,.35);
+
+    color: white;
+
+}
+
+
+.calendar-heading strong {
+
+    font-size: 12px;
+
+}
+
+
+.calendar-heading p {
+
+    color: white;
+
+    font-size: 10px;
+
+    margin-top: 4px;
+
+}
+
+
+.calendar-week,
+.calendar-days {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, 1fr);
+
+    text-align: center;
+
+}
+
+
+.calendar-week {
+
+    margin-top: 14px;
+
+    color: #717b85;
+
+    font-size: 8px;
+
+}
+
+
+.calendar-days {
+
+    margin-top: 10px;
+
+    gap: 4px;
+
+}
+
+
+.calendar-days div {
+
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #a2aab2;
+
+    font-size: 9px;
+
+    border-radius: 50%;
+
+}
+
+
+.calendar-days div.today {
+
+    color: #05080c;
+
+    background: white;
+
+    border:
+        1px solid white;
+
+    box-shadow:
+
+        0 0 12px
+        rgba(255,255,255,.35);
+
+}
+
+
+/* =====================================================
+   MIDDLE GRID
+===================================================== */
+
+.middle-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.5fr
+        .7fr
+        .75fr;
+
+    gap: 16px;
+
+    margin-top: 16px;
+
+}
+
+
+/* =====================================================
+   ACTIVITY
+===================================================== */
+
+.activity-card {
+
+    padding: 20px;
+
+    min-height: 320px;
+
+}
+
+
+.activity-card select {
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: #c7cdd3;
+
+    border:
+        1px solid rgba(255,255,255,.35);
+
+    border-radius: 8px;
+
+    padding: 7px 15px;
+
+    font-size: 9px;
+
+}
+
+
+.activity-time {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 13px;
+
+}
+
+
+.activity-time span {
+
+    font-size: 20px;
+
+    color: white;
+
+}
+
+
+.activity-time strong {
+
+    font-size: 19px;
+
+    font-weight: 500;
+
+}
+
+
+.activity-time small {
+
+    color: #69747f;
+
+    font-size: 8px;
+
+}
+
+
+/* =====================================================
+   GRAPH
+===================================================== */
+
+.graph {
+
+    display: flex;
+
+    height: 180px;
+
+    margin-top: 8px;
+
+}
+
+
+.y-labels {
+
+    width: 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 7px 0 26px;
+
+    color: #59646f;
+
+    font-size: 8px;
+
+    text-align: right;
+
+}
+
+
+.graph-main {
+
+    position: relative;
+
+    flex: 1;
+
+}
+
+
+.horizontal-line {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    height: 1px;
+
+    background:
+        rgba(255,255,255,.09);
+
+}
+
+
+.horizontal-line.one {
+    top: 7px;
+}
+
+
+.horizontal-line.two {
+    top: 75px;
+}
+
+
+.horizontal-line.three {
+    top: 143px;
+}
+
+
+.graph-main svg {
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 155px;
+
+    overflow: visible;
+
+}
+
+
+.graph-area {
+
+    fill: url(#areaGradient);
+
+}
+
+
+.graph-line {
+
+    fill: none;
+
+    stroke: #ffffff;
+
+    stroke-width: 3;
+
+    filter:
+
+        drop-shadow(
+            0 0 6px
+            rgba(255,255,255,.6)
+        );
+
+}
+
+
+.graph-point {
+
+    fill: white;
+
+    stroke: #ffffff;
+
+    stroke-width: 3;
+
+    filter:
+
+        drop-shadow(
+            0 0 6px
+            rgba(255,255,255,.7)
+        );
+
+}
+
+
+.graph-days {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    right: 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #68737e;
+
+    font-size: 8px;
+
+}
+
+
+/* =====================================================
+   ACTIVITY BREAKDOWN
+===================================================== */
+
+.breakdown-card {
+
+    padding: 20px;
+
+    min-height: 320px;
+
+}
+
+
+.donut-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 38px;
+
+}
+
+
+.donut {
+
+    width: 125px;
+
+    height: 125px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        conic-gradient(
+            #ffffff 0 25%,
+            #cfd5db 25% 50%,
+            #888f98 50% 75%,
+            #4e555d 75% 100%
+        );
+
+}
+
+
+.donut-center {
+
+    width: 83px;
+
+    height: 83px;
+
+    border-radius: 50%;
+
+    background: #07101a;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.donut-center strong {
+
+    font-size: 16px;
+
+}
+
+
+.donut-center small {
+
+    color: #71808e;
+
+    font-size: 8px;
+
+}
+
+
+.activity-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.activity-list div {
+
+    display: grid;
+
+    grid-template-columns: 8px 1fr auto;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.activity-list p {
+
+    color: #9ba5ae;
+
+    font-size: 9px;
+
+}
+
+
+.activity-list strong {
+
+    font-size: 9px;
+
+}
+
+
+.blue-dot,
+.cyan-dot,
+.purple-dot,
+.white-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+}
+
+
+.blue-dot {
+    background: #ffffff;
+}
+
+.cyan-dot {
+    background: #cbd1d7;
+}
+
+.purple-dot {
+    background: #969da5;
+}
+
+.white-dot {
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   TODO
+===================================================== */
+
+.todo-card {
+
+    padding: 20px;
+
+    min-height: 320px;
+
+}
+
+
+.add-button {
+
+    width: 29px;
+
+    height: 29px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255,255,255,.45);
+
+    background:
+        rgba(255,255,255,.05);
+
+    color: white;
+
+    font-size: 17px;
+
+    transition: .25s;
+
+}
+
+
+.add-button:hover {
+
+    background:
+        rgba(255,255,255,.12);
+
+    border-color: white;
+
+}
+
+
+.todo-empty {
+
+    height: 235px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+
+.todo-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #a0a8b0;
+
+    border:
+        1px dashed rgba(255,255,255,.4);
+
+    margin-bottom: 12px;
+
+}
+
+
+.todo-empty h3 {
+
+    font-size: 12px;
+
+}
+
+
+.todo-empty p {
+
+    max-width: 180px;
+
+    color: #6d7883;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+
+    margin: 7px 0 14px;
+
+}
+
+
+.todo-empty button {
+
+    padding: 9px 18px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid rgba(255,255,255,.42);
+
+    font-size: 9px;
+
+    transition: .25s;
+
+}
+
+
+.todo-empty button:hover {
+
+    background:
+        rgba(255,255,255,.13);
+
+    border-color: white;
+
+}
+
+
+/* =====================================================
+   QUICK ACCESS
+===================================================== */
+
+.quick-section {
+
+    margin-top: 18px;
+
+}
+
+
+.quick-heading {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+}
+
+
+.quick-heading h2 {
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+}
+
+
+.quick-heading > p {
+
+    color: #64707c;
+
+    font-size: 9px;
+
+}
+
+
+.quick-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 13px;
+
+}
+
+
+.quick-card {
+
+    position: relative;
+
+    min-height: 125px;
+
+    padding: 17px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(255,255,255,.32);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.065),
+            rgba(255,255,255,.02)
+        );
+
+    backdrop-filter:
+        blur(15px);
+
+    overflow: hidden;
+
+    transition: .3s;
+
+}
+
+
+.quick-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+
+    height: 100px;
+
+    right: -40px;
+
+    bottom: -60px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.07);
+
+    filter:
+        blur(25px);
+
+}
+
+
+.quick-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(255,255,255,.7);
+
+    box-shadow:
+
+        0 10px 35px
+        rgba(0,0,0,.3),
+
+        0 0 18px
+        rgba(255,255,255,.035);
+
+}
+
+
+.quick-symbol {
+
+    width: 36px;
+
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    color: white;
+
+    border:
+        1px solid rgba(255,255,255,.4);
+
+    background:
+        rgba(255,255,255,.055);
+
+    margin-bottom: 11px;
+
+}
+
+
+.quick-symbol.cyan {
+
+    color: white;
+
+}
+
+
+.quick-symbol.purple {
+
+    color: white;
+
+}
+
+
+.quick-card h3 {
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+}
+
+
+.quick-card p {
+
+    color: #68747f;
+
+    font-size: 8px;
+
+    max-width: 170px;
+
+    line-height: 1.5;
+
+    margin-top: 5px;
+
+}
+
+
+.quick-card > span {
+
+    position: absolute;
+
+    right: 15px;
+
+    bottom: 14px;
+
+    color: #dce1e5;
+
+}
+
+
+/* =====================================================
+   AI PANEL
+===================================================== */
+
+.ai-panel {
+
+    position: relative;
+
+    min-height: 190px;
+
+    margin-top: 18px;
+
+    border-radius: 17px;
+
+    border:
+        1px solid rgba(255,255,255,.42);
+
+    background:
+
+        radial-gradient(
+            circle at 75% 50%,
+            rgba(255,255,255,.06),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            100deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.02)
+        );
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 25px 40px;
+
+    backdrop-filter:
+        blur(18px);
+
+}
+
+
+.ai-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(255,255,255,.045),
+            transparent 25%
+        );
+
+    pointer-events: none;
+
+}
+
+
+.ai-glow {
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    right: 220px;
+
+    top: -50px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.07);
+
+    filter:
+        blur(55px);
+
+}
+
+
+/* =====================================================
+   AI CHARACTER
+===================================================== */
+
+.ai-character {
+
+    position: relative;
+
+    width: 230px;
+
+    height: 145px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.robot-head {
+
+    position: absolute;
+
+    top: 15px;
+
+    width: 88px;
+
+    height: 72px;
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #f5f7f9,
+            #737b84
+        );
+
+    border:
+        2px solid white;
+
+    box-shadow:
+
+        0 0 25px
+        rgba(255,255,255,.35),
+
+        inset 0 0 20px
+        rgba(255,255,255,.25);
+
+}
+
+
+.robot-eye {
+
+    position: absolute;
+
+    top: 28px;
+
+    width: 11px;
+
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: #071321;
+
+    box-shadow:
+        0 0 8px white;
+
+}
+
+
+.robot-eye:first-child {
+
+    left: 25px;
+
+}
+
+
+.robot-eye:nth-child(2) {
+
+    right: 25px;
+
+}
+
+
+.robot-mouth {
+
+    position: absolute;
+
+    bottom: 16px;
+
+    left: 35px;
+
+    width: 18px;
+
+    height: 7px;
+
+    border-bottom:
+        2px solid #27313a;
+
+    border-radius: 50%;
+
+}
+
+
+.robot-body {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 110px;
+
+    height: 55px;
+
+    border-radius:
+        50px 50px 20px 20px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #ecf5d4,
+            #20272e
+        );
+
+    border:
+        1px solid rgba(255,255,255,.75);
+
+    box-shadow:
+
+        0 0 22px
+        rgba(255,255,255,.18);
+
+}
+
+
+/* =====================================================
+   AI CONTENT
+===================================================== */
+
+.ai-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.ai-content h2 {
+
+    font-size: 21px;
+
+    font-weight: 500;
+
+    margin-top: 6px;
+
+}
+
+
+.ai-content > p:not(.card-label) {
+
+    color: #78838e;
+
+    font-size: 9px;
+
+    margin-top: 6px;
+
+}
+
+
+.ai-input {
+
+    width: 440px;
+
+    height: 43px;
+
+    margin-top: 17px;
+
+    border-radius: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7px 0 18px;
+
+    border:
+        1px solid rgba(255,255,255,.38);
+
+    background:
+        rgba(255,255,255,.035);
+
+    color: #707b86;
+
+    font-size: 10px;
+
+}
+
+
+.ai-input button {
+
+    width: 32px;
+
+    height: 32px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255,255,255,.55);
+
+    background:
+        rgba(255,255,255,.08);
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(0,0,0,.75);
+
+    backdrop-filter:
+        blur(10px);
+
+}
+
+
+.modal.show {
+
+    display: flex;
+
+}
+
+
+.modal-box {
+
+    position: relative;
+
+    width: 380px;
+
+    padding: 30px;
+
+    border-radius: 17px;
+
+    border:
+        1px solid rgba(255,255,255,.55);
+
+    background:
+        rgba(12,17,23,.92);
+
+    box-shadow:
+
+        0 20px 70px
+        rgba(0,0,0,.7),
+
+        0 0 30px
+        rgba(255,255,255,.06);
+
+}
+
+
+.modal-box h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.close-modal {
+
+    position: absolute;
+
+    right: 17px;
+
+    top: 13px;
+
+    border: none;
+
+    background: none;
+
+    color: #87919b;
+
+    font-size: 23px;
+
+}
+
+
+#taskInput {
+
+    width: 100%;
+
+    height: 45px;
+
+    padding: 0 13px;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    border:
+        1px solid rgba(255,255,255,.35);
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: white;
+
+}
+
+
+#taskInput:focus {
+
+    border-color: white;
+
+    box-shadow:
+        0 0 12px
+        rgba(255,255,255,.08);
+
+}
+
+
+.save-task {
+
+    width: 100%;
+
+    height: 43px;
+
+    margin-top: 12px;
+
+    border-radius: 9px;
+
+    border:
+        1px solid rgba(255,255,255,.65);
+
+    background:
+        rgba(255,255,255,.08);
+
+    color: white;
+
+    transition: .25s;
+
+}
+
+
+.save-task:hover {
+
+    background:
+        rgba(255,255,255,.15);
+
+    border-color: white;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1200px) {
+
+    .top-grid {
+
+        grid-template-columns:
+            220px 1fr;
+
+    }
+
+    .calendar-card {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .middle-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+    .todo-card {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+@media(max-width:900px) {
+
+    .sidebar {
+
+        width: 75px;
+
+    }
+
+
+    .brand > div:not(.brand-logo),
+    .nav-link span:last-child {
+
+        display: none;
+
+    }
+
+
+    .brand {
+
+        justify-content: center;
+
+    }
+
+
+    .main {
+
+        margin-left: 75px;
+
+        padding: 22px;
+
+    }
+
+
+    .top-grid,
+    .middle-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .calendar-card,
+    .todo-card {
+
+        grid-column: auto;
+
+    }
+
+
+    .quick-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+@media(max-width:600px) {
+
+    .main {
+
+        padding: 15px;
+
+    }
+
+
+    .top-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    .header-profile {
+
+        display: none;
+
+    }
+
+
+    .quick-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .journey-wrapper {
+
+        overflow-x: auto;
+
+    }
+
+
+    .ai-panel {
+
+        padding: 20px;
+
+    }
+
+
+    .ai-character {
+
+        display: none;
+
+    }
+
+
+    .ai-input {
+
+        width: 100%;
+
+    }
+
+}

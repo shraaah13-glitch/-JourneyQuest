@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI College Finder | JourneyQuest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+
+    <link rel="stylesheet" href="/static/colleges.css">
+</head>
+
+<body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <nav class="navbar">
+        <a class="logo" href="/dashboard">
+            <span class="logo-mark">JQ</span>
+            <span>
+                <strong>JourneyQuest</strong>
+                <small>From Classrooms to Careers</small>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/roadmap">Roadmap</a>
+            <a href="/college" class="active">College Finder</a>
+            <a href="/scholarship">Scholarships</a>
+            <a href="/student-corner">Student Corner</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+        <section class="hero">
+            <span class="eyebrow">JOURNEYQUEST · AI GUIDANCE</span>
+            <h1>Find your next <span>opportunity.</span></h1>
+            <p>
+                Explore college options across Maharashtra with AI-assisted
+                guidance tailored to your academic profile.
+            </p>
+            <div class="ai-notice">
+                <strong>Important:</strong>
+                AI suggestions are estimates, not official admission decisions.
+                Always confirm details with the relevant official portal.
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="section-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Your academic profile</h2>
+                    <p>Enter your details to explore relevant options.</p>
+                </div>
+            </div>
+
+            <form id="collegeFinderForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="educationLevel">Applying after</label>
+                        <select id="educationLevel" required>
+                            <option value="10th">10th Standard</option>
+                            <option value="12th" selected>12th Standard</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="stream">Stream / pathway</label>
+                        <select id="stream" required>
+                            <option value="Science">Science</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Arts / Humanities</option>
+                            <option value="Diploma">Diploma / Technical</option>
+                            <option value="Undecided">Not sure yet</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="district">Preferred district / city</label>
+                        <select id="district" required>
+                            <option value="">Select location</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Nagpur">Nagpur</option>
+                            <option value="Nashik">Nashik</option>
+                            <option value="Thane">Thane</option>
+                            <option value="Raigad">Raigad / Panvel</option>
+                            <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                            <option value="Kolhapur">Kolhapur</option>
+                            <option value="Navi Mumbai">Navi Mumbai</option>
+                            <option value="Any district in Maharashtra">Anywhere in Maharashtra</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="scoreType">Score type</label>
+                        <select id="scoreType" required>
+                            <option value="marks">Board marks (%)</option>
+                            <option value="entrance_percentile">Entrance percentile</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="score" id="scoreLabel">Board marks (%)</label>
+                        <input
+                            type="number"
+                            id="score"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            placeholder="Enter your score"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="category">Admission category</label>
+                        <select id="category" required>
+                            <option value="OPEN">OPEN</option>
+                            <option value="OBC">OBC</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                            <option value="EWS">EWS</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="form-hint" id="scoreHint">
+                    Enter a value from 0 to 100. Different courses may require
+                    different entrance examinations.
+                </p>
+
+                <button class="primary-button" type="submit" id="findCollegesBtn">
+                    <span id="buttonText">Find My College Options</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <p class="error-message hidden" id="errorMessage" role="alert"></p>
+        </section>
+
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-heading">
+                <div>
+                    <span class="eyebrow">YOUR AI-GUIDED SHORTLIST</span>
+                    <h2>Explore your options</h2>
+                    <p id="resultSummary"></p>
+                </div>
+            </div>
+
+            <div class="group-legend">
+                <span class="group-pill safer">Safer options</span>
+                <span class="group-pill target">Target options</span>
+                <span class="group-pill reach">Reach options</span>
+            </div>
+
+            <p class="disclaimer">
+                These categories are indicative guidance, not confirmed admission
+                chances. Estimates may be incomplete or inaccurate.
+            </p>
+
+            <div id="collegeGrid" class="college-grid"></div>
+
+            <div class="ai-footer">
+                <strong>Before you apply</strong>
+                <p>
+                    Check eligibility, current admission notices, course availability,
+                    category rules and official cutoffs with the relevant admission authority.
+                </p>
+                <a href="https://cetcell.mahacet.org/"
+                   target="_blank" rel="noopener noreferrer">
+                    Maharashtra State CET Cell portal ↗
+                </a>
+            </div>
+        </section>
+
+        <section id="collegeDetails" class="details-section hidden">
+            <button type="button" class="back-button" id="backToResults">
+                ← Back to results
+            </button>
+
+            <article class="details-card">
+                <span class="eyebrow">COLLEGE OVERVIEW</span>
+                <h2 id="detailName"></h2>
+                <p class="detail-location" id="detailLocation"></p>
+
+                <div class="detail-grid">
+                    <div class="detail-box">
+                        <h3>Suggested course</h3>
+                        <p id="detailCourse"></p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3>Guidance category</h3>
+                        <p id="detailGroup"></p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3>Estimated score / cutoff range</h3>
+                        <p id="detailRange"></p>
+                        <small class="estimate-label">AI estimate, not official</small>
+                        <p id="detailYear"></p>
+                        <p id="detailBasis"></p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3>Why this may suit you</h3>
+                        <p id="detailReason"></p>
+                    </div>
+                </div>
+
+                <p class="verification-note" id="detailVerification"></p>
+
+                <a class="primary-button portal-button"
+                   href="https://cetcell.mahacet.org/"
+                   target="_blank" rel="noopener noreferrer">
+                    Open Official Admission Portal ↗
+                </a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        JourneyQuest · Helping students explore their future.
+    </footer>
+
+    <script src="/static/colleges.js"></script>
+    <script src="{{ url_for('static', path='activity-tracker.js') }}" defer></script>
+</body>
+</html>

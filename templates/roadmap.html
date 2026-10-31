@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap | JourneyQuest</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='roadmap.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-logo">JQ</div>
+
+            <div>
+                <h1>JourneyQuest</h1>
+                <span>Career Roadmap</span>
+            </div>
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTAINER
+    ========================================== -->
+
+    <main class="roadmap-container">
+
+        <!-- =====================================
+             PAGE INTRO
+        ====================================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-text">
+
+                <span class="small-label">
+                    YOUR JOURNEY STARTS HERE
+                </span>
+
+                <h2>
+                    Explore your
+                    <span>Career Path</span>
+                </h2>
+
+                <p>
+                    Choose your stream and discover courses,
+                    eligibility, subjects, entrance exams and
+                    possible career paths.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             STEP 1 — STREAM SELECTION
+        ====================================== -->
+
+        <section class="step-section">
+
+            <div class="step-heading">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div>
+                    <span>STEP ONE</span>
+                    <h3>Choose Your Stream</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stream-grid">
+
+                <!-- SCIENCE -->
+
+                <button
+                    class="stream-card"
+                    data-stream="Science"
+                    onclick="loadCourses('Science')"
+                >
+
+                    <div class="stream-icon">
+                        ⚛
+                    </div>
+
+                    <div class="stream-content">
+
+                        <h4>Science</h4>
+
+                        <p>
+                            Technology, Engineering,
+                            Medicine, Research & more
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- COMMERCE -->
+
+                <button
+                    class="stream-card"
+                    data-stream="Commerce"
+                    onclick="loadCourses('Commerce')"
+                >
+
+                    <div class="stream-icon">
+                        ◈
+                    </div>
+
+                    <div class="stream-content">
+
+                        <h4>Commerce</h4>
+
+                        <p>
+                            Business, Finance, Economics,
+                            Management & more
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- ARTS -->
+
+                <button
+                    class="stream-card"
+                    data-stream="Arts"
+                    onclick="loadCourses('Arts')"
+                >
+
+                    <div class="stream-icon">
+                        ✦
+                    </div>
+
+                    <div class="stream-content">
+
+                        <h4>Arts & Humanities</h4>
+
+                        <p>
+                            Psychology, Law, Design,
+                            Media, Social Sciences & more
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             STEP 2 — COURSES
+        ====================================== -->
+
+        <section
+            class="step-section courses-section"
+            id="coursesSection"
+        >
+
+            <div class="step-heading">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div>
+                    <span>STEP TWO</span>
+
+                    <h3>
+                        Explore Courses
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="selected-stream">
+
+                <span>
+                    Selected Stream
+                </span>
+
+                <strong id="selectedStream">
+                    —
+                </strong>
+
+            </div>
+
+
+            <!-- Loading -->
+
+            <div
+                id="coursesLoading"
+                class="loading-message"
+                style="display:none;"
+            >
+
+                <div class="loader"></div>
+
+                <p>
+                    Finding courses for you...
+                </p>
+
+            </div>
+
+
+            <!-- Error -->
+
+            <div
+                id="coursesError"
+                class="message-box error-box"
+                style="display:none;"
+            >
+                Unable to load courses.
+            </div>
+
+
+            <!-- Courses -->
+
+            <div
+                id="coursesGrid"
+                class="course-grid"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ↑
+                    </div>
+
+                    <h4>
+                        Select a stream
+                    </h4>
+
+                    <p>
+                        Choose Science, Commerce or Arts
+                        above to explore available courses.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             STEP 3 — COURSE DETAILS
+        ====================================== -->
+
+        <section
+            class="step-section details-section"
+            id="detailsSection"
+        >
+
+            <div class="step-heading">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div>
+
+                    <span>
+                        STEP THREE
+                    </span>
+
+                    <h3>
+                        Course Details
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="courseDetails"
+                class="course-details"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ◇
+                    </div>
+
+                    <h4>
+                        Choose a course
+                    </h4>
+
+                    <p>
+                        Click on any course above to view
+                        complete course information.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================
+         COURSE DETAILS MODAL
+    ========================================== -->
+
+    <div
+        id="courseModal"
+        class="modal-overlay"
+    >
+
+        <div class="course-modal">
+
+            <button
+                class="modal-close"
+                onclick="closeCourseModal()"
+            >
+                ×
+            </button>
+
+
+            <div class="modal-top">
+
+                <span
+                    class="modal-badge"
+                    id="modalDegree"
+                >
+                    Course
+                </span>
+
+                <h2 id="modalCourseName">
+                    Course Name
+                </h2>
+
+                <p id="modalDescription">
+                    Course description
+                </p>
+
+            </div>
+
+
+            <div class="modal-info-grid">
+
+                <div class="info-card">
+
+                    <span class="info-label">
+                        Duration
+                    </span>
+
+                    <strong id="modalDuration">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-label">
+                        Eligibility
+                    </span>
+
+                    <p id="modalEligibility">
+                        —
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-label">
+                        What You'll Study
+                    </span>
+
+                    <p id="modalSubjects">
+                        —
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-label">
+                        Entrance / Admission
+                    </span>
+
+                    <p id="modalEntrance">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Career Options -->
+
+            <div class="career-box">
+
+                <div class="career-heading">
+
+                    <span>
+                        CAREER PATHS
+                    </span>
+
+                    <h3>
+                        Where can this course lead?
+                    </h3>
+
+                </div>
+
+                <div
+                    id="modalCareers"
+                    class="career-tags"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <!-- Future Connections -->
+
+            <div class="next-options">
+
+                <button
+                    class="future-btn"
+                    onclick="showComingSoon('College Finder')"
+                >
+
+                    <span>⌖</span>
+
+                    <div>
+                        <strong>
+                            Find Colleges
+                        </strong>
+
+                        <small>
+                            Explore colleges offering this course
+                        </small>
+                    </div>
+
+                    <b>→</b>
+
+                </button>
+
+
+                <button
+                    class="future-btn"
+                    onclick="showComingSoon('Scholarship Hub')"
+                >
+
+                    <span>◇</span>
+
+                    <div>
+                        <strong>
+                            Scholarships
+                        </strong>
+
+                        <small>
+                            Find scholarships related to your journey
+                        </small>
+                    </div>
+
+                    <b>→</b>
+
+                </button>
+
+
+                <button
+                    class="future-btn"
+                    onclick="showComingSoon('AI Assistant')"
+                >
+
+                    <span>✦</span>
+
+                    <div>
+                        <strong>
+                            Ask AI Assistant
+                        </strong>
+
+                        <small>
+                            Get help understanding your options
+                        </small>
+                    </div>
+
+                    <b>→</b>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script
+        src="{{ url_for('static', path='roadmap.js') }}?v=2"
+    ></script>
+
+    <script src="{{ url_for('static', path='activity-tracker.js') }}" defer></script>
+    
+</body>
+</html>

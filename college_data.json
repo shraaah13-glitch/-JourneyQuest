@@ -1,0 +1,617 @@
+
+[
+  {
+    "name": "Elphinstone College",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Fort, Mumbai",
+    "facilities": ["Library", "Laboratories", "Computer Labs"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://elphinstone.ac.in/",
+    "programs": [
+      "B.Sc Data Science",
+      "B.Sc Computer Science",
+      "B.Sc Statistics"
+    ]
+  },
+  {
+    "name": "KES Shroff College",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Kandivali West, Mumbai",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://kessc.edu.in/",
+    "programs": ["B.Sc Data Science"]
+  },
+  {
+    "name": "Anna Leela College",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Kurla East, Mumbai",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://alsj.bunts.edu.in/",
+    "programs": ["B.Sc Data Science"]
+  },
+  {
+    "name": "NMIMS",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Vile Parle, Mumbai",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check the official website for program-specific eligibility.",
+    "official_website": "https://www.nmims.edu/",
+    "programs": ["B.Sc Data Science", "BCA"]
+  },
+  {
+    "name": "Nagindas Khandwala College",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Malad West, Mumbai",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://www.nkc.ac.in/",
+    "programs": ["B.Sc Computer Science", "B.Sc Information Technology"]
+  },
+  {
+    "name": "Vivekanand Education Society's College",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Chembur, Mumbai",
+    "facilities": ["Library", "Laboratories", "Computer Facilities"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://ves.ac.in/",
+    "programs": ["B.Sc Computer Science", "B.Sc Information Technology"]
+  },
+  {
+    "name": "SIES College of Arts, Science and Commerce",
+    "city": "Navi Mumbai",
+    "district": "Thane",
+    "location": "Nerul, Navi Mumbai",
+    "facilities": ["Library", "Laboratories", "Computer Facilities"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://www.siesascn.edu.in/",
+    "programs": ["B.Sc Computer Science", "B.Sc Information Technology"]
+  },
+  {
+    "name": "Vidyalankar School of Information Technology",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Wadala, Mumbai",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://vsit.edu.in/",
+    "programs": ["B.Sc Information Technology", "B.Sc Computer Science"]
+  },
+  {
+    "name": "K. J. Somaiya Institute of Technology",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Sion East, Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Laboratories"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://kjsit.somaiya.edu.in/",
+    "programs": [
+      "B.Tech Artificial Intelligence and Machine Learning",
+      "B.Tech Artificial Intelligence and Data Science",
+      "B.Tech Computer Engineering",
+      "B.Tech Information Technology"
+    ]
+  },
+  {
+    "name": "Somaiya School of Basic and Applied Sciences",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "location": "Vidyavihar, Mumbai",
+    "facilities": ["Library", "Computer Labs", "Science Laboratories"],
+    "admission_info": "Check the official website for current admission details.",
+    "official_website": "https://ssbas.somaiya.edu/",
+    "programs": [
+      "B.Sc Computer Science",
+      "B.Sc Data Science",
+      "BCA",
+      "B.Sc Information Technology"
+    ]
+  },
+  {
+    "name": "College of Engineering Pune (COEP Technological University)",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Shivajinagar, Pune",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.coeptech.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "Pune Institute of Computer Technology",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Dhankawadi, Pune",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://pict.edu/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "Vishwakarma Institute of Technology",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Bibwewadi, Pune",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.vit.edu/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "Pimpri Chinchwad College of Engineering",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Akurdi, Pune district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.pccoepune.com/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "MIT World Peace University",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Kothrud, Pune",
+    "facilities": ["Library", "Computer Labs", "Student Support"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://mitwpu.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Artificial Intelligence and Data Science", "BCA", "B.Sc Data Science"]
+  },
+  {
+    "name": "Bharati Vidyapeeth College of Engineering, Pune",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Katraj, Pune",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.bvucoepune.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "AISSMS Institute of Information Technology",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Kennedy Road, Pune",
+    "facilities": ["Library", "Computer Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.aissmsioit.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "MKSSS Cummins College of Engineering for Women",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Karvenagar, Pune",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.cumminscollege.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "Sinhgad College of Engineering",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Vadgaon, Pune",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://cms.sinhgad.edu/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Fergusson College",
+    "city": "Pune",
+    "district": "Pune",
+    "location": "Shivajinagar, Pune",
+    "facilities": ["Library", "Science Laboratories", "Computer Facilities"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.fergusson.edu/",
+    "programs": ["B.Sc Computer Science", "B.Sc Statistics", "B.Sc Mathematics"]
+  },
+  {
+    "name": "K. K. Wagh Institute of Engineering Education and Research",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Amrutdham, Panchavati, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.kkwagh.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "KTHM College",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Gangapur Road, Nashik",
+    "facilities": ["Library", "Science Laboratories", "Computer Facilities"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.kthmcollege.com/",
+    "programs": ["B.Sc Computer Science", "B.Sc Statistics", "B.Sc Mathematics"]
+  },
+  {
+    "name": "R. H. Sapat College of Engineering, Management Studies and Research",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Krishi Nagar, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://ges-coengg.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "SNJB's College of Engineering",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Chandwad, Nashik district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.snjb.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "SND College of Engineering and Research Centre",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Babhulgaon, Yeola, Nashik district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.sndcoe.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Matoshri College of Engineering and Research Centre",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Eklahare, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.matoshri.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "MET Institute of Engineering",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Adgaon, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://metbhujbalknowledgecity.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "NDMVP KBT College of Engineering",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Gangapur Road, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://kbtcoe.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Pune Vidyarthi Griha's College of Engineering, Nashik",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Mhasrul, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://pvgcoenashik.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Sandip Institute of Technology and Research Centre",
+    "city": "Nashik",
+    "district": "Nashik",
+    "location": "Trimbak Road, Nashik",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.sandipfoundation.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Visvesvaraya National Institute of Technology",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "South Ambazari Road, Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current programs and admission requirements.",
+    "official_website": "https://vnit.ac.in/",
+    "programs": ["B.Tech Computer Science and Engineering", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "Government College of Engineering, Nagpur",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.gcoen.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Shri Ramdeobaba College of Engineering and Management",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Katol Road, Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.rknec.edu/",
+    "programs": ["B.Tech Computer Science and Engineering", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "G. H. Raisoni College of Engineering, Nagpur",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Digdoh Hills, Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://ghrce.raisoni.net/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Yeshwantrao Chavan College of Engineering",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Wanadongri, Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.ycce.edu/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Laxminarayan Institute of Technology",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Amravati Road, Nagpur",
+    "facilities": ["Library", "Laboratories", "Computer Facilities"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://litnagpur.in/",
+    "programs": ["B.Tech Chemical Engineering"]
+  },
+  {
+    "name": "Priyadarshini College of Engineering",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Hingna Road, Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.pcengg.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Smt. Radhikatai Pandav College of Engineering",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.rpce.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Guru Nanak Institute of Engineering and Technology",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Kalmeshwar, Nagpur district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.gniet.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "St. Vincent Pallotti College of Engineering and Technology",
+    "city": "Nagpur",
+    "district": "Nagpur",
+    "location": "Gavsi Manapur, Nagpur",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.stvincentngp.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "A. P. Shah Institute of Technology",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Kasarvadavali, Thane",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.apsit.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "New Horizon Institute of Technology and Management",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Anand Nagar, Thane",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.nhittm.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Thakur Shree DPS College of Engineering and Management",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Thane district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.thakureducation.org/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Maharashtra Institute of Technology, Thane",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Thane",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.mitthane.com/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "VPM's B. N. Bandodkar College of Science",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Thane West",
+    "facilities": ["Library", "Science Laboratories", "Computer Facilities"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://bnbandodkarcollege.org/",
+    "programs": ["B.Sc Computer Science", "B.Sc Statistics", "B.Sc Mathematics"]
+  },
+  {
+    "name": "K. C. College of Engineering and Management Studies and Research",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Kopri, Thane East",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.kccemsr.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Saraswati Education Society's Saraswati College of Engineering",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Kharghar, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.sce.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Bharat College of Engineering",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Badlapur, Thane district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.bharatcollege.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Shivajirao S. Jondhale College of Engineering",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Dombivli East, Thane district",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.jondhalecollege.com/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "K. V. Pendharkar College",
+    "city": "Thane",
+    "district": "Thane",
+    "location": "Dombivli, Thane district",
+    "facilities": ["Library", "Science Laboratories", "Computer Facilities"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://kvpendharkarcollege.org/",
+    "programs": ["B.Sc Computer Science", "B.Sc Statistics", "B.Sc Mathematics"]
+  },
+  {
+    "name": "Pillai College of Engineering",
+    "city": "Panvel",
+    "district": "Raigad",
+    "location": "New Panvel",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.pce.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "Chhatrapati Shivaji Maharaj Institute of Technology",
+    "city": "Panvel",
+    "district": "Raigad",
+    "location": "Shedung, Panvel",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.csmitt.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Chhatrapati Shivaji Maharaj University",
+    "city": "Panvel",
+    "district": "Raigad",
+    "location": "Panvel",
+    "facilities": ["Library", "Computer Labs", "Student Support"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://csmu.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "BCA", "B.Sc Computer Science"]
+  },
+  {
+    "name": "Amity University Mumbai",
+    "city": "Panvel",
+    "district": "Raigad",
+    "location": "Kharghar Valley, near Panvel",
+    "facilities": ["Library", "Computer Labs", "Student Support"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.amity.edu/mumbai/",
+    "programs": ["B.Tech Computer Science and Engineering", "BCA", "B.Sc Data Science"]
+  },
+  {
+    "name": "Bharati Vidyapeeth College of Engineering, Navi Mumbai",
+    "city": "Panvel",
+    "district": "Raigad",
+    "location": "CBD Belapur, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.bvcoenm.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Ramrao Adik Institute of Technology",
+    "city": "Panvel",
+    "district": "Thane",
+    "location": "Nerul, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://rait.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology", "B.Tech Artificial Intelligence and Data Science"]
+  },
+  {
+    "name": "SIES Graduate School of Technology",
+    "city": "Panvel",
+    "district": "Thane",
+    "location": "Nerul, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.siesgst.edu.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Terna Engineering College",
+    "city": "Panvel",
+    "district": "Thane",
+    "location": "Nerul, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://ternaengg.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "MGM College of Engineering and Technology",
+    "city": "Panvel",
+    "district": "Raigad",
+    "location": "Kamothe, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.mgmmumbai.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  },
+  {
+    "name": "Datta Meghe College of Engineering",
+    "city": "Panvel",
+    "district": "Thane",
+    "location": "Airoli, Navi Mumbai",
+    "facilities": ["Library", "Computer Labs", "Engineering Labs"],
+    "admission_info": "Check official website for current courses and eligibility.",
+    "official_website": "https://www.dmce.ac.in/",
+    "programs": ["B.Tech Computer Engineering", "B.Tech Information Technology"]
+  }
+]

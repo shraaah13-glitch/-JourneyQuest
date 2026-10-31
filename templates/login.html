@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JourneyQuest | Student Login</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Login CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='login.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= BACKGROUND EFFECTS ================= -->
+
+    <div class="bg-glow glow-one"></div>
+
+    <div class="bg-glow glow-two"></div>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+
+        <!-- LOGO -->
+
+        <a href="/" class="logo">
+
+            JOURNEY<span>QUEST</span>
+
+        </a>
+
+
+        <!-- BACK TO HOME -->
+
+        <a href="/" class="back-home">
+
+            ← Back to Home
+
+        </a>
+
+
+    </header>
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <main class="auth-container">
+
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <section class="auth-info">
+
+
+            <div class="info-badge">
+
+                <span></span>
+
+                YOUR JOURNEY STARTS HERE
+
+            </div>
+
+
+            <h1>
+
+                Discover your path.<br>
+
+                <span>
+                    Build your future.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Join JourneyQuest and explore educational pathways,
+                colleges, scholarships and AI-assisted guidance
+                designed to help you move forward.
+
+            </p>
+
+
+            <!-- FEATURE POINTS -->
+
+            <div class="info-points">
+
+
+                <div class="info-point">
+
+                    <div class="point-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Explore Your Options
+                        </h3>
+
+                        <p>
+                            Discover different educational pathways.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-point">
+
+                    <div class="point-icon">
+                        ⌘
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Find Opportunities
+                        </h3>
+
+                        <p>
+                            Explore colleges and scholarships.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-point">
+
+                    <div class="point-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            AI-Assisted Guidance
+                        </h3>
+
+                        <p>
+                            Get answers when you need guidance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= RIGHT SIDE AUTH CARD ================= -->
+
+        <section class="auth-wrapper">
+
+
+            <div class="auth-card">
+
+
+                <!-- =================================
+                     LOGIN FORM
+                ================================= -->
+
+                <div
+                    class="form-section active"
+                    id="loginForm"
+                >
+
+
+                    <div class="form-heading">
+
+
+                        <div class="form-icon">
+                            JQ
+                        </div>
+
+
+                        <h2>
+                            Welcome Back
+                        </h2>
+
+
+                        <p>
+                            Continue your JourneyQuest experience.
+                        </p>
+
+
+                    </div>
+
+
+                    <!-- LOGIN FORM -->
+
+                    <form
+                        id="login"
+                        method="POST"
+                    >
+
+
+                        <!-- STUDENT ID -->
+
+                        <div class="input-group">
+
+                            <label for="loginStudentId">
+                                Student ID
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="loginStudentId"
+                                name="student_id"
+                                placeholder="Enter your Student ID"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="input-group">
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
+
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- LOGIN OPTIONS -->
+
+                        <div class="form-options">
+
+
+                            <label class="remember">
+
+                                <input
+                                    type="checkbox"
+                                    name="remember"
+                                >
+
+                                <span>
+                                    Remember me
+                                </span>
+
+                            </label>
+
+
+                            <a
+                                href="#"
+                                class="forgot-password"
+                            >
+                                Forgot Password?
+                            </a>
+
+
+                        </div>
+
+
+                        <!-- LOGIN BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="auth-btn"
+                        >
+
+                            Login
+
+                            <span>
+                                →
+                            </span>
+
+                        </button>
+
+
+                    </form>
+
+
+                    <!-- SWITCH TO REGISTER -->
+
+                    <p class="switch-text">
+
+                        Don't have an account?
+
+
+                        <button
+                            type="button"
+                            class="switch-btn"
+                            onclick="showRegister()"
+                        >
+
+                            Create Account
+
+                        </button>
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- =================================
+                     REGISTER FORM
+                ================================= -->
+
+                <div
+                    class="form-section"
+                    id="registerForm"
+                >
+
+
+                    <div class="form-heading">
+
+
+                        <div class="form-icon">
+                            JQ
+                        </div>
+
+
+                        <h2>
+                            Create Account
+                        </h2>
+
+
+                        <p>
+                            Start your JourneyQuest today.
+                        </p>
+
+
+                    </div>
+
+
+                    <!-- REGISTER FORM -->
+
+                    <form
+                        id="register"
+                        method="POST"
+                    >
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="input-group">
+
+
+                            <label for="fullName">
+                                Full Name
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="full_name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+
+                        </div>
+
+
+                        <!-- STUDENT ID -->
+
+                        <div class="input-group">
+
+
+                            <label for="studentId">
+                                Student ID
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="studentId"
+                                name="student_id"
+                                placeholder="Create your Student ID"
+                                required
+                            >
+
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="input-group">
+
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+
+                        </div>
+
+
+                        <!-- CURRENT EDUCATION -->
+
+                        <div class="input-group">
+
+
+                            <label for="education">
+                                Current Education
+                            </label>
+
+
+                            <select
+                                id="education"
+                                name="education"
+                                required
+                            >
+
+
+                                <option value="">
+                                    Select your current level
+                                </option>
+
+
+                                <option value="10th Standard">
+                                    10th Standard
+                                </option>
+
+
+                                <option value="12th Standard">
+                                    12th Standard
+                                </option>
+
+
+                                <option value="Diploma">
+                                    Diploma
+                                </option>
+
+
+                                <option value="Undergraduate">
+                                    Undergraduate
+                                </option>
+
+
+                                <option value="Postgraduate">
+                                    Postgraduate
+                                </option>
+
+
+                            </select>
+
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="input-group">
+
+
+                            <label for="registerPassword">
+                                Password
+                            </label>
+
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="input-group">
+
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                            </label>
+
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirm_password"
+                                placeholder="Confirm your password"
+                                required
+                            >
+
+
+                        </div>
+
+
+                        <!-- CREATE ACCOUNT BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="auth-btn"
+                        >
+
+                            Create Account
+
+                            <span>
+                                →
+                            </span>
+
+                        </button>
+
+
+                    </form>
+
+
+                    <!-- SWITCH TO LOGIN -->
+
+                    <p class="switch-text">
+
+                        Already have an account?
+
+
+                        <button
+                            type="button"
+                            class="switch-btn"
+                            onclick="showLogin()"
+                        >
+
+                            Login
+
+                        </button>
+
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <!-- ?v=2 forces browser to load the latest JS -->
+
+    <script
+        src="{{ url_for('static', path='login.js') }}?v=2"
+    ></script>
+
+
+</body>
+
+</html>

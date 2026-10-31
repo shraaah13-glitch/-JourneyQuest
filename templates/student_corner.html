@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Corner | JourneyQuest</title>
+    <link rel="stylesheet" href="/static/student_corner.css">
+</head>
+<body data-student-name="{{ student_name | e }}">
+    <header class="topbar">
+        <a class="brand" href="/dashboard">JourneyQuest</a>
+        <a class="back-link" href="/dashboard">← Dashboard</a>
+    </header>
+
+    <main class="page">
+        <section class="chat-card">
+            <div class="chat-header">
+                <div class="room-icon">💬</div>
+                <div>
+                    <h1>Student Corner</h1>
+                    <p>One community. Every student.</p>
+                </div>
+                <span id="connection-status" class="status connecting">
+                    Connecting...
+                </span>
+            </div>
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">COMMON COMMUNITY ROOM</span>
+                    <h2>Hey, {{ student_name | e }}! 👋</h2>
+                    <p>Ask questions, share ideas, and help fellow students.</p>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="messages" role="log"
+                 aria-live="polite" aria-label="Chat messages">
+                <p class="empty-state" id="empty-state">
+                    Connecting to the community chat...
+                </p>
+            </div>
+
+            <div id="chat-error" class="chat-error" role="alert"></div>
+
+            <form id="chat-form" class="composer">
+                <label class="sr-only" for="message-input">
+                    Your message
+                </label>
+                <input
+                    id="message-input"
+                    type="text"
+                    placeholder="Write a message..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required
+                >
+                <button id="send-button" type="submit" disabled>
+                    Send ↑
+                </button>
+            </form>
+
+            <p class="chat-note">
+                Be kind and respectful. Never share passwords or private information.
+            </p>
+        </section>
+    </main>
+
+    <script src="/static/student_corner.js"></script>
+    <script src="{{ url_for('static', path='activity-tracker.js') }}" defer></script>
+</body>
+</html>

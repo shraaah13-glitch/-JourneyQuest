@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JourneyQuest | Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='dashboard.css') }}"
+    >
+    <script src="{{ url_for('static', path='activity-tracker.js') }}" defer></script>
+
+    <style>
+        /* Keep Quick Access links looking exactly like cards */
+        .quick-card {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Make the dashboard AI box a real input that looks the same */
+        .ai-input-field {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: inherit;
+            font: inherit;
+        }
+
+        .ai-input-field::placeholder {
+            color: inherit;
+            opacity: 0.6;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND EFFECTS
+===================================================== -->
+
+<div class="space-bg">
+
+    <div class="glow glow-one"></div>
+
+    <div class="glow glow-two"></div>
+
+    <div class="stars"></div>
+
+</div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            JQ
+        </div>
+
+        <div>
+
+            <h2>JourneyQuest</h2>
+
+            <p>Discover. Decide. Move Forward.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="/dashboard"
+            class="nav-link active"
+        >
+
+            <span class="nav-icon">⌂</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- CAREER ROADMAP -->
+
+        <a
+            href="/roadmap"
+            class="nav-link"
+        >
+
+            <span class="nav-icon">◇</span>
+
+            <span>Career Roadmap</span>
+
+        </a>
+
+
+        <!-- COLLEGE FINDER -->
+
+        <a
+            href="/college"
+            class="nav-link"
+        >
+
+            <span class="nav-icon">⌂</span>
+
+            <span>College Finder</span>
+
+        </a>
+
+
+        <!-- SCHOLARSHIP HUB -->
+
+        <a
+            href="/scholarship"
+            class="nav-link"
+        >
+
+            <span class="nav-icon">♜</span>
+
+            <span>Scholarship Hub</span>
+
+        </a>
+
+
+        <!-- AI ASSISTANT -->
+
+        <a
+            href="/assistant"
+            class="nav-link"
+        >
+
+            <span class="nav-icon">✦</span>
+
+            <span>JQ AI Assistant</span>
+
+        </a>
+
+
+
+        <!-- STUDENT CORNER -->
+<a href="/student-corner" class="nav-link">
+    <span class="nav-icon">♧</span>
+    <span>Student Corner</span>
+</a>
+
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+
+        <!-- SETTINGS -->
+
+        <a
+            href="#"
+            class="nav-link"
+        >
+
+            <span class="nav-icon">⚙</span>
+
+            <span>Settings</span>
+
+        </a>
+
+
+        <!-- LOGOUT -->
+
+        <a
+            href="/"
+            class="nav-link logout"
+        >
+
+            <span class="nav-icon">↪</span>
+
+            <span>Logout</span>
+
+        </a>
+
+
+    </div>
+
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <header class="top-header">
+
+
+        <div class="welcome">
+
+            <p class="eyebrow">
+                STUDENT DASHBOARD
+            </p>
+
+
+            <h1>
+
+                Welcome back,
+                <span>{{ student.full_name }}!</span> 👋
+
+            </h1>
+
+
+            <p class="welcome-text">
+
+                Continue building your journey towards your future.
+
+            </p>
+
+        </div>
+
+
+        <!-- HEADER RIGHT -->
+
+        <div class="header-right">
+
+
+            <!-- NOTIFICATION -->
+
+            <button class="notification">
+
+                ♧
+
+                <span></span>
+
+            </button>
+
+
+            <!-- PROFILE -->
+
+            <div class="header-profile">
+
+                <div class="mini-avatar">
+                    👤
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ student.full_name }}
+                    </strong>
+
+
+                    <small>
+
+                        Student ID:
+                        {{ student.student_id }}
+
+                    </small>
+
+                </div>
+
+
+                <b>⌄</b>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- =================================================
+         TOP DASHBOARD
+    ================================================= -->
+
+    <section class="top-grid">
+
+
+        <!-- PROFILE CARD -->
+
+        <div class="glass-card profile-card">
+
+
+            <button class="edit-profile">
+                ✎
+            </button>
+
+
+            <div class="profile-avatar">
+
+                <div class="avatar-ring">
+
+                    <div class="avatar-image">
+                        👩🏻‍🎓
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <h2>
+                {{ student.full_name }}
+            </h2>
+
+
+            <p class="student-id">
+
+                Student ID:
+                {{ student.student_id }}
+
+            </p>
+
+
+            <div class="education">
+
+                <span>◇</span>
+
+                {{ student.education }}
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-circle">
+
+                <div class="progress-inner">
+
+                    <strong>65%</strong>
+
+                </div>
+
+            </div>
+
+
+            <p class="progress-title">
+                Journey Progress
+            </p>
+
+
+        </div>
+
+
+        <!-- MY JOURNEY -->
+
+        <div class="glass-card journey-card">
+
+
+            <div class="card-header">
+
+
+                <div>
+
+                    <p class="card-label">
+                        YOUR PATH
+                    </p>
+
+
+                    <h2>
+                        My Journey
+                    </h2>
+
+
+                    <p class="card-subtitle">
+                        Your education → your career
+                    </p>
+
+                </div>
+
+
+                <!-- CONNECTED TO ROADMAP -->
+
+                <a
+                    href="/roadmap"
+                    class="outline-btn"
+                >
+
+                    View Full Roadmap →
+
+                </a>
+
+            </div>
+
+
+            <!-- JOURNEY VISUAL -->
+
+            <div class="journey-wrapper">
+
+
+                <!-- JOURNEY LINE -->
+
+                <div class="journey-line"></div>
+
+
+                <!-- STEP 1 -->
+
+                <div class="journey-step completed">
+
+                    <div class="journey-node">
+
+                        <span>▣</span>
+
+                    </div>
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <strong>10th</strong>
+
+                    <small>
+                        Foundation
+                    </small>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="journey-step completed">
+
+                    <div class="journey-node">
+
+                        <span>◇</span>
+
+                    </div>
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                    <strong>12th</strong>
+
+                    <small>
+                        Stream Selection
+                    </small>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="journey-step current">
+
+                    <div class="journey-node">
+
+                        <span>▣</span>
+
+                    </div>
+
+                    <strong>Current</strong>
+
+                    <small>
+                        {{ student.education }}
+                    </small>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="journey-step">
+
+                    <div class="journey-node">
+
+                        <span>◎</span>
+
+                    </div>
+
+                    <strong>Career</strong>
+
+                    <small>
+                        Your Goals
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- CALENDAR -->
+
+        <div class="glass-card calendar-card">
+
+
+            <div class="calendar-heading">
+
+                <div class="calendar-icon">
+                    ▣
+                </div>
+
+
+                <div>
+
+                    <strong id="calendarDay">
+                        Monday
+                    </strong>
+
+
+                    <p id="calendarDate">
+                        14 September 2026
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="calendar-week">
+
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+
+            </div>
+
+
+            <div
+                class="calendar-days"
+                id="calendarDays"
+            >
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =================================================
+         ACTIVITY + TODO
+    ================================================= -->
+
+    <section class="middle-grid">
+
+
+        <!-- LEARNING ACTIVITY -->
+
+        <div class="glass-card activity-card">
+
+
+            <div class="card-header">
+
+
+                <div>
+
+                    <p class="card-label">
+                        YOUR ACTIVITY
+                    </p>
+
+
+                    <h2>
+                        Learning Activity
+                    </h2>
+
+
+                    <p class="card-subtitle">
+                        Last 7 Days
+                    </p>
+
+                </div>
+
+
+                <select>
+
+                    <option>
+                        week
+                    </option>
+
+                    <option>
+                        month
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+            <div class="activity-time">
+
+                <span>
+                    ◷
+                </span>
+
+
+                <strong>
+                    0 hrs 0 min
+                </strong>
+
+
+                <small>
+                    Current activity
+                </small>
+
+            </div>
+
+
+            <!-- GRAPH -->
+
+            <div class="graph">
+
+
+                <div class="y-labels">
+
+                    <span>2h</span>
+                    <span>1h</span>
+                    <span>0</span>
+
+                </div>
+
+
+                <div class="graph-main">
+
+
+                    <div class="horizontal-line one"></div>
+
+                    <div class="horizontal-line two"></div>
+
+                    <div class="horizontal-line three"></div>
+
+
+                    <svg
+                        viewBox="0 0 700 220"
+                        preserveAspectRatio="none"
+                    >
+
+
+                        <defs>
+
+                            <linearGradient
+                                id="areaGradient"
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="1"
+                            >
+
+                                <stop
+                                    offset="0%"
+                                    stop-color="#46b9ff"
+                                    stop-opacity=".45"
+                                />
+
+                                <stop
+                                    offset="100%"
+                                    stop-color="#46b9ff"
+                                    stop-opacity="0"
+                                />
+
+                            </linearGradient>
+
+                        </defs>
+
+
+                        <path
+                            class="graph-area"
+                            d="M0 210
+                               C60 205 75 160 110 150
+                               C155 135 175 40 220 50
+                               C270 62 275 205 340 210
+                               C400 215 410 205 470 210
+                               C530 212 540 190 600 205
+                               C640 210 670 207 700 210
+                               L700 220
+                               L0 220 Z"
+                        />
+
+
+                        <path
+                            class="graph-line"
+                            d="M0 210
+                               C60 205 75 160 110 150
+                               C155 135 175 40 220 50
+                               C270 62 275 205 340 210
+                               C400 215 410 205 470 210
+                               C530 212 540 190 600 205
+                               C640 210 670 207 700 210"
+                        />
+
+
+                        <circle
+                            cx="220"
+                            cy="50"
+                            r="7"
+                            class="graph-point"
+                        />
+
+
+                    </svg>
+
+
+                    <div class="graph-days">
+
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ACTIVITY BREAKDOWN -->
+
+        <div class="glass-card breakdown-card">
+
+
+            <p class="card-label">
+                YOUR USAGE
+            </p>
+
+
+            <h2>
+                Activity Breakdown
+            </h2>
+
+
+            <div class="donut-wrapper">
+
+
+                <div class="donut">
+
+                    <div class="donut-center">
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <small>
+                            Total
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="activity-list">
+
+
+                    <div>
+
+                        <span class="blue-dot"></span>
+
+                        <p>Roadmap</p>
+
+                        <strong>0 min</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="cyan-dot"></span>
+
+                        <p>College Finder</p>
+
+                        <strong>0 min</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="purple-dot"></span>
+
+                        <p>Scholarships</p>
+
+                        <strong>0 min</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="white-dot"></span>
+
+                        <p>AI Assistant</p>
+
+                        <strong>0 min</strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- TODO -->
+
+        <div class="glass-card todo-card">
+
+
+            <div class="card-header">
+
+
+                <div>
+
+                    <p class="card-label">
+                        YOUR TASKS
+                    </p>
+
+
+                    <h2>
+                        To-Do List
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="add-button"
+                    onclick="openTaskModal()"
+                >
+
+                    +
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                id="todoList"
+                class="todo-empty"
+            >
+
+
+                <div class="todo-icon">
+                    ✓
+                </div>
+
+
+                <h3>
+                    No tasks yet
+                </h3>
+
+
+                <p>
+
+                    Add your first task to stay
+                    organized on your journey.
+
+                </p>
+
+
+                <button
+                    onclick="openTaskModal()"
+                >
+
+                    + Add a task
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =================================================
+         QUICK ACCESS
+    ================================================= -->
+
+    <section class="quick-section">
+
+
+        <div class="quick-heading">
+
+            <div>
+
+                <p class="card-label">
+                    EXPLORE
+                </p>
+
+
+                <h2>
+                    Quick Access
+                </h2>
+
+            </div>
+
+
+            <p>
+                Jump into your favorite tools
+            </p>
+
+        </div>
+
+
+        <div class="quick-grid">
+
+ <!-- STUDENT CORNER -->
+    <a href="/student-corner" class="quick-card">
+
+        <div class="quick-symbol">
+            💬
+        </div>
+
+        <h3>Student Corner</h3>
+
+        <p>
+            Connect with fellow students, share ideas, and chat together.
+        </p>
+
+        <span>Open Student Corner →</span>
+
+    </a>
+    
+            <!-- CAREER ROADMAP -->
+
+            <a
+                href="/roadmap"
+                class="quick-card"
+            >
+
+                <div class="quick-symbol">
+                    ◇
+                </div>
+
+
+                <h3>
+                    Career Roadmap
+                </h3>
+
+
+                <p>
+                    Explore your educational
+                    and career path.
+                </p>
+
+
+                <span>→</span>
+
+            </a>
+
+
+            <!-- COLLEGE FINDER -->
+
+            <a
+                href="/college"
+                class="quick-card"
+            >
+
+                <div class="quick-symbol cyan">
+                    ♜
+                </div>
+
+
+                <h3>
+                    College Finder
+                </h3>
+
+
+                <p>
+                    Discover colleges that
+                    match your goals.
+                </p>
+
+
+                <span>→</span>
+
+            </a>
+
+
+            <!-- SCHOLARSHIP HUB -->
+            <a href="/scholarships" class="quick-card">
+
+                <div class="quick-symbol">
+                    🎓
+                </div>
+
+                <h3>Scholarship Hub</h3>
+
+                <p>
+                    Discover eligible scholarships, explore funding opportunities,
+                    and find upcoming deadlines.
+                </p>
+
+                <span>Explore Scholarships →</span>
+
+            </a>
+
+
+            <!-- AI ASSISTANT -->
+
+            <a
+                href="/assistant"
+                class="quick-card"
+            >
+
+                <div class="quick-symbol">
+                    ✦
+                </div>
+
+
+                <h3>
+                    JQ AI Assistant
+                </h3>
+
+
+                <p>
+                    Explore courses, careers, and
+                    your next steps with AI guidance.
+                </p>
+
+
+                <span>Start chatting ↗</span>
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =================================================
+         AI ASSISTANT
+    ================================================= -->
+
+    <section class="ai-panel">
+
+
+        <div class="ai-glow"></div>
+
+
+        <div class="ai-character">
+
+            <div class="robot-head">
+
+                <div class="robot-eye"></div>
+
+                <div class="robot-eye"></div>
+
+                <div class="robot-mouth"></div>
+
+            </div>
+
+
+            <div class="robot-body"></div>
+
+        </div>
+
+
+        <div class="ai-content">
+
+
+            <p class="card-label">
+                JQ AI ASSISTANT
+            </p>
+
+
+            <h2>
+                How can I help you today?
+            </h2>
+
+
+            <p>
+
+                Ask about careers, courses, colleges,
+                scholarships or your next step.
+
+            </p>
+
+
+            <form
+                class="ai-input"
+                action="/assistant"
+                method="get"
+            >
+
+                <input
+                    type="text"
+                    name="q"
+                    class="ai-input-field"
+                    placeholder="Ask anything..."
+                    autocomplete="off"
+                    maxlength="4000"
+                >
+
+
+                <button type="submit">
+                    →
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =====================================================
+     TASK MODAL
+===================================================== -->
+
+<div
+    id="taskModal"
+    class="modal"
+>
+
+
+    <div class="modal-box">
+
+
+        <button
+            class="close-modal"
+            onclick="closeTaskModal()"
+        >
+
+            ×
+
+        </button>
+
+
+        <p class="card-label">
+            PERSONAL TASK
+        </p>
+
+
+        <h2>
+            Add a Task
+        </h2>
+
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="What do you want to accomplish?"
+        >
+
+
+        <button
+            class="save-task"
+            onclick="addTask()"
+        >
+
+            Add Task
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     DASHBOARD JAVASCRIPT
+===================================================== -->
+
+<script
+    src="{{ url_for('static', path='dashboard.js') }}"
+></script>
+<script src="/static/activity-tracker.js"></script>
+
+</body>
+
+</html>

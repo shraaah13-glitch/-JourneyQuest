@@ -1,0 +1,825 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 75% 25%,
+            rgba(255, 255, 255, 0.06),
+            transparent 30%
+        ),
+        #05070d;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg-glow {
+    position: fixed;
+
+    border-radius: 50%;
+
+    filter: blur(120px);
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    z-index: -1;
+}
+
+.glow-one {
+
+    width: 400px;
+    height: 400px;
+
+    background: #ffffff;
+
+    top: -150px;
+    left: -150px;
+}
+
+.glow-two {
+
+    width: 350px;
+    height: 350px;
+
+    background: #6f86ff;
+
+    bottom: -150px;
+    right: -100px;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    width: min(92%, 1300px);
+
+    margin: 25px auto 0;
+
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 18px;
+
+    background: rgba(12, 15, 25, 0.65);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+.logo {
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.8px;
+}
+
+.logo span {
+
+    color: #cfd5ff;
+}
+
+
+.back-home {
+
+    color: #d7d9df;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+.back-home:hover {
+
+    color: #ffffff;
+
+    transform: translateX(-4px);
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.auth-container {
+
+    width: min(88%, 1200px);
+
+    min-height: calc(100vh - 120px);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 90px;
+
+    align-items: center;
+
+    padding: 60px 0;
+}
+
+
+/* =========================
+   LEFT INFO
+========================= */
+
+.auth-info {
+
+    max-width: 540px;
+}
+
+
+.info-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #bfc4d1;
+
+    margin-bottom: 30px;
+}
+
+
+.info-badge span {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow: 0 0 10px white;
+}
+
+
+.auth-info h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(42px, 5vw, 70px);
+
+    line-height: 1.05;
+
+    letter-spacing: -3px;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.12);
+}
+
+
+.auth-info h1 span {
+
+    color: #cfd5ff;
+}
+
+
+.auth-info > p {
+
+    max-width: 500px;
+
+    color: #9ea4b1;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+
+    margin-bottom: 45px;
+}
+
+
+/* =========================
+   INFO POINTS
+========================= */
+
+.info-points {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+.info-point {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 16px 18px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+
+    transition: 0.3s ease;
+}
+
+
+.info-point:hover {
+
+    border-left-color: white;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04),
+        transparent
+    );
+}
+
+
+.point-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    font-size: 18px;
+
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+
+.info-point h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+}
+
+
+.info-point p {
+
+    font-size: 13px;
+
+    color: #8e94a1;
+}
+
+
+/* =========================
+   AUTH CARD
+========================= */
+
+.auth-wrapper {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 480px;
+
+    padding: 42px;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    backdrop-filter: blur(25px);
+
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+
+        0 20px 70px rgba(0, 0, 0, 0.55),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.auth-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    filter: blur(80px);
+
+    border-radius: 50%;
+
+    top: -120px;
+
+    right: -120px;
+}
+
+
+/* =========================
+   FORM SECTIONS
+========================= */
+
+.form-section {
+
+    display: none;
+
+    position: relative;
+
+    z-index: 2;
+
+    animation: fade 0.4s ease;
+}
+
+
+.form-section.active {
+
+    display: block;
+}
+
+
+@keyframes fade {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   FORM HEADING
+========================= */
+
+.form-heading {
+
+    text-align: center;
+
+    margin-bottom: 32px;
+}
+
+
+.form-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-family: "Space Grotesk";
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    background: rgba(255, 255, 255, 0.07);
+
+    box-shadow:
+
+        0 0 25px rgba(255, 255, 255, 0.12),
+
+        inset 0 0 15px rgba(255, 255, 255, 0.08);
+}
+
+
+.form-heading h2 {
+
+    font-family: "Space Grotesk";
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+
+.form-heading p {
+
+    color: #9298a5;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-group {
+
+    margin-bottom: 18px;
+}
+
+
+.input-group label {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: #d9dce4;
+
+    margin-bottom: 8px;
+
+    font-weight: 500;
+}
+
+
+.input-group input,
+.input-group select {
+
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 16px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: rgba(0, 0, 0, 0.25);
+
+    color: white;
+
+    font-family: "Inter";
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+
+.input-group input::placeholder {
+
+    color: #707784;
+}
+
+
+.input-group input:focus,
+.input-group select:focus {
+
+    border-color: rgba(255, 255, 255, 0.55);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+
+.input-group select option {
+
+    background: #10131c;
+
+    color: white;
+}
+
+
+/* =========================
+   FORM OPTIONS
+========================= */
+
+.form-options {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin: 5px 0 24px;
+}
+
+
+.remember {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #9298a5;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+.remember input {
+
+    accent-color: white;
+}
+
+
+.forgot-password {
+
+    color: #cfd5ff;
+
+    font-size: 12px;
+
+    text-decoration: none;
+}
+
+
+.forgot-password:hover {
+
+    color: white;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.auth-btn {
+
+    width: 100%;
+
+    height: 54px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #d8dce8
+        );
+
+    color: #080a10;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    font-family: "Inter";
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    transition: 0.3s ease;
+
+    box-shadow:
+        0 8px 25px rgba(255, 255, 255, 0.12);
+}
+
+
+.auth-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 35px rgba(255, 255, 255, 0.2);
+}
+
+
+.auth-btn span {
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   SWITCH
+========================= */
+
+.switch-text {
+
+    text-align: center;
+
+    margin-top: 24px;
+
+    font-size: 13px;
+
+    color: #9298a5;
+}
+
+
+.switch-btn {
+
+    border: none;
+
+    background: none;
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    margin-left: 5px;
+
+    font-size: 13px;
+}
+
+
+.switch-btn:hover {
+
+    text-decoration: underline;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .auth-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+        padding-top: 50px;
+    }
+
+
+    .auth-info {
+
+        max-width: 650px;
+
+        margin: auto;
+    }
+
+
+    .auth-wrapper {
+
+        margin-bottom: 50px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .navbar {
+
+        height: 65px;
+
+        padding: 0 18px;
+
+        margin-top: 15px;
+    }
+
+
+    .back-home {
+
+        font-size: 12px;
+    }
+
+
+    .auth-container {
+
+        width: 90%;
+
+        padding: 40px 0;
+    }
+
+
+    .auth-info h1 {
+
+        letter-spacing: -2px;
+    }
+
+
+    .auth-card {
+
+        padding: 28px 20px;
+
+        border-radius: 20px;
+    }
+
+
+    .info-points {
+
+        display: none;
+    }
+}

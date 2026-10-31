@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="JourneyQuest - AI-powered educational guidance platform">
+
+    <title>JourneyQuest | Discover Your Path</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= BACKGROUND EFFECTS ================= -->
+
+    <div class="background-glow glow-one"></div>
+
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+
+        <!-- LOGO -->
+
+        <a href="#home" class="logo">
+
+            JOURNEY<span>QUEST</span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="active">
+                Home
+            </a>
+
+            <a href="#features">
+                Explore
+            </a>
+
+            <a href="#how-it-works">
+                How It Works
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </nav>
+
+
+        <!-- STUDENT LOGIN -->
+
+        <a href="/login" class="nav-login">
+
+            Student Login
+
+        </a>
+
+
+        <!-- MOBILE MENU -->
+
+        <button class="menu-btn" id="menuBtn">
+
+            ☰
+
+        </button>
+
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main id="home">
+
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero">
+
+
+            <!-- LEFT SIDE CONTENT -->
+
+            <div class="hero-content">
+
+
+                <!-- SMALL LABEL -->
+
+                <div class="eyebrow">
+
+                    <span class="dot"></span>
+
+                    AI-ASSISTED · EDUCATION · GUIDANCE
+
+                </div>
+
+
+                <!-- MAIN HEADING -->
+
+                <h1>
+
+                    Discover Your Path.
+
+                    <br>
+
+                    <span>
+
+                        Build Your Future.
+
+                    </span>
+
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="hero-description">
+
+                    Explore academic pathways, discover colleges and
+                    scholarships, and get AI-assisted guidance to make
+                    your next step clearer.
+
+                </p>
+
+
+                <!-- BUTTONS -->
+
+                <div class="hero-buttons">
+
+
+                    <!-- START JOURNEY -->
+
+                    <a href="/login" class="btn btn-primary">
+
+                        Start Your Journey
+
+                        <span>→</span>
+
+                    </a>
+
+
+                    <!-- EXPLORE -->
+
+                    <a href="#features" class="btn secondary-btn">
+
+                        Explore Features
+
+                        <span>↓</span>
+
+                    </a>
+
+
+                </div>
+
+
+                <!-- SMALL NOTE -->
+
+                <div class="hero-note">
+
+                    <span></span>
+
+                    Your journey starts with understanding your options.
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ================= RIGHT SIDE IMAGE ================= -->
+
+            <div class="hero-image">
+
+                <img
+                    src="{{ url_for('static', path='Student.png') }}"
+                    alt="JourneyQuest Student"
+                >
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= WHY JOURNEYQUEST ================= -->
+
+        <section class="intro" id="about">
+
+
+            <div class="section-label">
+
+                01 · WHY JOURNEYQUEST
+
+            </div>
+
+
+            <div class="intro-grid">
+
+
+                <h2>
+
+                    Not sure what comes next?
+
+                    <br>
+
+                    <span>
+
+                        Let's explore it together.
+
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    JourneyQuest helps students understand educational
+                    pathways and explore opportunities. Discover courses,
+                    colleges, scholarships and AI-assisted guidance
+                    from one place.
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= CORE FEATURES ================= -->
+
+        <section class="features" id="features">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+
+                    <div class="section-label">
+
+                        02 · CORE FEATURES
+
+                    </div>
+
+
+                    <h2>
+
+                        Everything you need
+
+                        <br>
+
+                        to <span>move forward.</span>
+
+                    </h2>
+
+
+                </div>
+
+
+                <p>
+
+                    Explore. Discover. Ask. Decide.
+
+                </p>
+
+
+            </div>
+
+
+            <!-- FEATURE CARDS -->
+
+            <div class="feature-grid">
+
+
+                <!-- ROADMAP -->
+
+                <article class="feature-card">
+
+
+                    <div class="feature-number">
+
+                        01
+
+                    </div>
+
+
+                    <div class="feature-icon">
+
+                        ◈
+
+                    </div>
+
+
+                    <h3>
+
+                        Career Roadmap
+
+                    </h3>
+
+
+                    <p>
+
+                        Explore academic pathways, courses and
+                        possible career directions.
+
+                    </p>
+
+
+                </article>
+
+
+                <!-- COLLEGE FINDER -->
+
+                <article class="feature-card">
+
+
+                    <div class="feature-number">
+
+                        02
+
+                    </div>
+
+
+                    <div class="feature-icon">
+
+                        ◇
+
+                    </div>
+
+
+                    <h3>
+
+                        College Finder
+
+                    </h3>
+
+
+                    <p>
+
+                        Discover colleges and explore
+                        official information.
+
+                    </p>
+
+
+                </article>
+
+
+                <!-- SCHOLARSHIP HUB -->
+
+                <article class="feature-card">
+
+
+                    <div class="feature-number">
+
+                        03
+
+                    </div>
+
+
+                    <div class="feature-icon">
+
+                        ✦
+
+                    </div>
+
+
+                    <h3>
+
+                        Scholarship Hub
+
+                    </h3>
+
+
+                    <p>
+
+                        Explore scholarship opportunities
+                        and eligibility information.
+
+                    </p>
+
+
+                </article>
+
+
+                <!-- AI ASSISTANT -->
+
+                <article class="feature-card">
+
+
+                    <div class="feature-number">
+
+                        04
+
+                    </div>
+
+
+                    <div class="feature-icon">
+
+                        ✧
+
+                    </div>
+
+
+                    <h3>
+
+                        AI Assistant
+
+                    </h3>
+
+
+                    <p>
+
+                        Ask questions and receive
+                        AI-assisted educational guidance.
+
+                    </p>
+
+
+                </article>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how" id="how-it-works">
+
+
+            <div class="section-label">
+
+                03 · HOW IT WORKS
+
+            </div>
+
+
+            <h2>
+
+                Your next step,
+
+                <br>
+
+                <span>
+
+                    made clearer.
+
+                </span>
+
+            </h2>
+
+
+            <!-- STEPS -->
+
+            <div class="steps">
+
+
+                <!-- STEP 1 -->
+
+                <div class="step">
+
+
+                    <span>
+
+                        01
+
+                    </span>
+
+
+                    <h3>
+
+                        Create your profile
+
+                    </h3>
+
+
+                    <p>
+
+                        Log in and share your
+                        academic background.
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="step">
+
+
+                    <span>
+
+                        02
+
+                    </span>
+
+
+                    <h3>
+
+                        Explore pathways
+
+                    </h3>
+
+
+                    <p>
+
+                        Discover courses and
+                        educational opportunities.
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="step">
+
+
+                    <span>
+
+                        03
+
+                    </span>
+
+
+                    <h3>
+
+                        Find opportunities
+
+                    </h3>
+
+
+                    <p>
+
+                        Explore colleges and
+                        scholarship options.
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="step">
+
+
+                    <span>
+
+                        04
+
+                    </span>
+
+
+                    <h3>
+
+                        Ask JQ
+
+                    </h3>
+
+
+                    <p>
+
+                        Get AI-assisted guidance
+                        when you need help.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= CTA ================= -->
+
+        <section class="cta">
+
+
+            <div class="cta-box">
+
+
+                <div>
+
+
+                    <div class="section-label">
+
+                        YOUR JOURNEY STARTS HERE
+
+                    </div>
+
+
+                    <h2>
+
+                        There is more than
+
+                        <br>
+
+                        <span>
+
+                            one way forward.
+
+                        </span>
+
+                    </h2>
+
+
+                </div>
+
+
+                <!-- START EXPLORING -->
+
+                <a href="/login" class="btn primary-btn">
+
+                    Start Exploring
+
+                    <span>→</span>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+
+        <div class="logo">
+
+            JOURNEY<span>QUEST</span>
+
+        </div>
+
+
+        <p>
+
+            AI-powered educational pathway discovery.
+
+        </p>
+
+
+        <small>
+
+            BY SHRAVYA HEGDE
+
+        </small>
+
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script
+        src="{{ url_for('static', path='script.js') }}"
+    ></script>
+
+
+</body>
+
+</html>
