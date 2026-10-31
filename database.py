@@ -4,7 +4,12 @@ import sqlite3
 # CONNECT TO DATABASE
 # =========================================
 
-conn = sqlite3.connect("journeyquest.db")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = BASE_DIR / "journeyquest.db"
+
+conn = sqlite3.connect(DATABASE_PATH)
 
 cursor = conn.cursor()
 

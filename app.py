@@ -12,6 +12,7 @@ import os
 import sqlite3
 import json
 import asyncio
+import database
 from pathlib import Path
 from datetime import date, timedelta
 from typing import Literal
@@ -20,6 +21,13 @@ from dotenv import load_dotenv
 
 
 load_dotenv()
+
+# =========================================
+# COMMON DATABASE PATH
+# =========================================
+
+DB_PATH = Path(__file__).resolve().parent / "journeyquest.db"
+
 # =========================================
 # COLLEGE DATABASE SETUP
 # =========================================
@@ -623,9 +631,7 @@ async def register_student(student: StudentRegister):
     # Connect to database
     # -------------------------------------
 
-    conn = sqlite3.connect(
-        "journeyquest.db"
-    )
+    conn = sqlite3.connect(DB_PATH)
 
     cursor = conn.cursor()
 
@@ -1756,7 +1762,7 @@ async def college_search(goal: str, location: str = ""):
 
     suggested_names = {normalize(name) for name in suggested_courses}
 
-    conn = sqlite3.connect("journeyquest.db")
+    conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
 
     try:
