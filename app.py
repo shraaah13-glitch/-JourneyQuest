@@ -13,6 +13,7 @@ import sqlite3
 import json
 import asyncio
 import database
+import csv
 from pathlib import Path
 from datetime import date, timedelta
 from typing import Literal
@@ -133,9 +134,10 @@ def setup_college_database():
 # =========================================
 
 
+
 def setup_scholarship_database():
-    base_dir = Path(__file__).resolve().parent
-    database_path = base_dir / "journeyquest.db"
+    database_path = DB_PATH
+    csv_path = Path(__file__).resolve().parent / "scholarship.csv"
 
     conn = sqlite3.connect(database_path)
 
@@ -160,16 +162,93 @@ def setup_scholarship_database():
             )
         """)
 
-        conn.commit()
-        print("Scholarship database table is ready.")
+        # Import CSV records only when the table is empty
+        count = cursor.execute(
+            "SELECT COUNT(*) FROM scholarships"
+        ).fetchone()[0]
 
-    except sqlite3.Error as error:
+        if count == 0:
+            if not csv_path.exists():
+                print("WARNING: scholarship.csv not found!")
+            else:
+                with open(
+                    csv_path,
+                    "r",
+                    encoding="utf-8-sig",
+                    newline=""
+                ) as file:
+
+                    reader = csv.DictReader(file)
+
+                    required_columns = {
+                        "name", "state", "education_level",
+                        "category", "income_limit", "minimum_marks",
+                        "scholarship_type", "benefit_amount",
+                        "deadline", "description",
+                        "official_website", "document_effort"
+                    }
+
+                    if not required_columns.issubset(
+                        set(reader.fieldnames or [])
+                    ):
+                        raise ValueError(
+                            "Scholarship CSV columns do not match "
+                            "the required database columns."
+                        )
+
+                    inserted = 0
+
+                    for row in reader:
+
+                        if not row.get("name", "").strip():
+                            continue
+
+                        def number_or_none(value):
+                            value = (value or "").strip()
+                            return float(value) if value else None
+
+                        cursor.execute("""
+                            INSERT INTO scholarships (
+                                name, state, education_level,
+                                category, income_limit, minimum_marks,
+                                scholarship_type, benefit_amount,
+                                deadline, description,
+                                official_website, document_effort
+                            )
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, (
+                            row["name"].strip(),
+                            row["state"].strip() or "All India",
+                            row["education_level"].strip(),
+                            row["category"].strip() or "All",
+                            number_or_none(row["income_limit"]),
+                            number_or_none(row["minimum_marks"]),
+                            row["scholarship_type"].strip() or "Government",
+                            number_or_none(row["benefit_amount"]) or 0,
+                            row["deadline"].strip() or None,
+                            row["description"].strip(),
+                            row["official_website"].strip(),
+                            int(row["document_effort"].strip() or 1)
+                        ))
+
+                        inserted += 1
+
+                print(f"Scholarships imported: {inserted}")
+
+        else:
+            print(f"Scholarship records already exist: {count}")
+
+        conn.commit()
+        print("Scholarship database is ready.")
+
+    except Exception as error:
         conn.rollback()
         print(f"Scholarship database setup failed: {error}")
         raise
 
     finally:
         conn.close()
+
 
 def setup_chat_database():
     database_path = Path(__file__).resolve().parent / "journeyquest.db"
